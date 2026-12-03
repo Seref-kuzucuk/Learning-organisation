@@ -877,6 +877,8 @@ const SCORE_MIN = QUESTIONS.reduce((s, q) => s + Math.min(...q.options.map(o => 
 const SCORE_MAX = QUESTIONS.reduce((s, q) => s + Math.max(...q.options.map(o => o.coef)), 0);
 
 const DIMENSIONS = [...new Set(QUESTIONS.map(q => q.dimension))];
+// Questions in the exact order they appear on the form (grouped by dimension), numbered 1, 2, 3 ...
+const FORM_ORDER = DIMENSIONS.flatMap(dim => QUESTIONS.filter(q => q.dimension === dim));
 const DIM_COLORS = {
     'Organizational Context': '#8b5cf6',
   'Data Literacy': '#06b6d4',
@@ -1215,7 +1217,7 @@ function downloadPDF(score, isLearning) {
   doc.text('DETAILED RESPONSES', margin, y);
   y += 8;
 
-  QUESTIONS.forEach((q, idx) => {
+  FORM_ORDER.forEach((q, idx) => {
     const ans = answers[q.id];
     if (!ans) return;
 
@@ -1232,7 +1234,7 @@ function downloadPDF(score, isLearning) {
     doc.setTextColor(100, 116, 139);
     doc.setFontSize(7.5);
     doc.setFont('helvetica', 'normal');
-    doc.text(q.id, margin + 2, y + 7);
+    doc.text(String(idx + 1) + '.', margin + 2, y + 7);
 
     doc.setTextColor(241, 245, 249);
     doc.text(q.label.substring(0, 30), margin + 16, y + 7);
