@@ -773,13 +773,13 @@ const QUESTIONS = [
     ]
   },
   {
-    id: 'Q6', label: 'Big Data-Based Learning Organization Level', text: 'How would you assess your company\'s overall level of big data–based learning organization development?', dimension: 'Organizational Context', importance: 6.377,
+    id: 'Q6', label: 'Business Life Cycle Maturity', text: 'How would you rate your company\'s level of maturity within the business life cycle?', dimension: 'Organizational Context', importance: 6.377,
     options: [
-      { label: 'Low (1–22)', coef: 0 },
-      { label: 'Medium Low (23–44)', coef: -0.0557 },
-      { label: 'Medium (45–66)', coef: -0.0258 },
-      { label: 'Medium High (67–88)', coef: -0.0629 },
-      { label: 'High (89–110)', coef: -0.0466 }
+      { label: 'Low (1)', coef: 0 },
+      { label: 'Medium Low (2)', coef: -0.0557 },
+      { label: 'Medium (3)', coef: -0.0258 },
+      { label: 'Medium High (4)', coef: -0.0629 },
+      { label: 'High (5)', coef: -0.0466 }
     ]
   },
   {
@@ -905,7 +905,7 @@ function renderQuestions() {
     dimQs.forEach(q => {
       html += `<div class="q-card" id="card-${q.id}">
         <div class="q-header">
-          <div class="q-num">${String(globalIdx).padStart(2,'0')}</div>
+          <div class="q-num">${globalIdx}</div>
           <div>
             <div class="q-text">${q.text || q.label}</div>
             <div class="q-importance">${q.label} · Importance weight: ${q.importance.toFixed(3)}</div>
